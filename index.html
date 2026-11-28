@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un jardín para pedirte perdón</title>
+<style>
+:root{--bg:#fff0f3;--fg:#3a1620;--muted:#85535f;--card:#ffffffe6;--line:#e58fa3;--accent:#d6336c;--teal:#16807f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#170a16;--fg:#ffe8ee;--muted:#d9a9b8;--card:#2b1424e6;--line:#f06595;--accent:#ff758f;--teal:#5fd1c9}}
+:root[data-theme="dark"]{--bg:#170a16;--fg:#ffe8ee;--muted:#d9a9b8;--card:#2b1424e6;--line:#f06595;--accent:#ff758f;--teal:#5fd1c9}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(circle at 50% 0,#ff4d6d22,transparent 55%);color:var(--fg);font-family:Georgia,"Times New Roman",serif;min-height:100vh;text-align:center;overflow-x:hidden}
+main{max-width:760px;margin:0 auto;padding:24px 18px 50px}
+.tag{font:600 .78rem system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}.steth{display:block;margin:6px auto 0;animation:hb 1.2s ease-in-out infinite}@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}.icons{display:flex;justify-content:center;gap:14px;font-size:1.6rem;margin-top:14px}.icons span{animation:fy 2.4s ease-in-out infinite}.icons span:nth-child(2n){animation-delay:-1.2s}@keyframes fy{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.15;margin:.4rem 0}
+.sub{color:var(--muted);font-size:1.1rem;max-width:580px;margin:0 auto 1rem}
+.badge{width:230px;margin:6px auto 14px;background:#fff;color:#222;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #0004;font-family:system-ui,sans-serif;position:relative}
+.badge:before{content:"";display:block;width:46px;height:8px;border-radius:6px;background:#bbb;margin:8px auto}
+.badge .hd{background:var(--teal);color:#fff;font-size:.68rem;letter-spacing:.14em;padding:6px;text-transform:uppercase}
+.badge .bd{padding:10px 12px 14px}
+.badge b{display:block;font-size:1.05rem;margin-top:4px}
+.badge small{display:block;color:#555;font-size:.75rem;margin-top:3px}
+.monitor{max-width:560px;margin:8px auto;background:#06130e;border:3px solid #2b3b36;border-radius:14px;padding:8px 12px 4px;box-shadow:inset 0 0 22px #0f03,0 6px 16px #0004}.mv{display:flex;justify-content:space-around;flex-wrap:wrap;gap:4px 10px;font:600 .8rem ui-monospace,Menlo,monospace;color:#39ff88}.mv b{font-size:1.15rem}.ecg{display:block;width:100%;height:70px;margin:0 auto}.monitor .ecg path{stroke:#39ff88;filter:drop-shadow(0 0 4px #39ff88)}
+.ecg path{fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:beat 3.2s linear infinite}
+@keyframes beat{to{stroke-dashoffset:-900}}
+.garden{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px 12px;min-height:250px;margin:16px 0 6px;padding-bottom:6px;border-bottom:3px solid #3f8f3566}
+.fl{display:flex;flex-direction:column;align-items:center;cursor:pointer;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite;transition:transform .2s}
+.fl:hover{transform:scale(1.1)}
+.fl svg{display:block;filter:drop-shadow(0 4px 6px #0006)}
+.stem{position:relative;width:5px;border-radius:3px;background:linear-gradient(#4d9a3b,#255f26)}
+.stem:before,.stem:after{content:"";position:absolute;width:26px;height:13px;background:linear-gradient(135deg,#58a845,#2d702b);top:45%}
+.stem:before{right:4px;border-radius:100% 0 100% 0;transform:rotate(-20deg)}
+.stem:after{left:4px;top:62%;border-radius:0 100% 0 100%;transform:rotate(20deg)}
+@keyframes sway{0%,100%{rotate:-2.5deg}50%{rotate:2.5deg}}
+.grow{animation:pop .8s ease-out,sway 4.5s ease-in-out .8s infinite}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.note{min-height:92px;margin:14px auto;max-width:580px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;font-size:1.15rem;font-style:italic}
+.note small{display:block;font:600 .72rem system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;font-style:normal}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+button{font:600 .95rem system-ui,sans-serif;padding:11px 17px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button:hover{background:var(--accent);color:#fff}
+.vitals{display:none;max-width:580px;margin:16px auto;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:left}
+.vitals.on{display:block}
+.vitals h3{margin:0 0 6px;text-align:center;font:600 .95rem system-ui,sans-serif;color:var(--teal);letter-spacing:.1em;text-transform:uppercase}
+.hc{font:.82rem system-ui,sans-serif;color:var(--muted);text-align:center;margin-bottom:8px}
+.v{margin:10px 0;font:.95rem system-ui,sans-serif}
+.bar{height:9px;border-radius:9px;background:#8883;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--accent));transition:width 1.6s ease-out}
+.ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.ov.on{display:flex}
+.paper{position:relative;max-width:580px;max-height:86vh;overflow:auto;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:26px 24px;text-align:left;line-height:1.7;font-size:1.05rem}
+.paper h2{margin:0 0 4px;text-align:center}
+.paper .cr{text-align:center;color:#d90429;font-size:1.6rem;margin-bottom:6px}
+.paper ol{padding-left:22px}
+.oath{margin-top:14px;padding:12px 14px;border-left:4px solid var(--teal);background:var(--card);font-style:italic}
+.x{position:absolute;top:8px;right:10px;padding:4px 10px}
+footer{margin-top:30px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<main>
+<div class="tag">✚ historia clínica de una disculpa ✚</div>
+<svg class="steth" width="86" height="86" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#16807f" stroke-width="5" stroke-linecap="round"><path d="M30 14V42a30 30 0 0 0 60 0V14"/><path d="M60 72V92a15 15 0 0 0 30 0V80"/></g><circle cx="30" cy="12" r="5" fill="#16807f"/><circle cx="90" cy="12" r="5" fill="#16807f"/><circle cx="90" cy="76" r="10" fill="#cfd8dc" stroke="#16807f" stroke-width="4"/><path d="M60 22c-6-8-18-2-12 7l12 12 12-12c6-9-6-15-12-7z" fill="#d90429"/></svg>
+<h1>Perdóname. Este jardín es para cuidarte a ti.</h1>
+<p class="sub">Vas camino a ser una enfermera extraordinaria, y eso ya se nota en cómo cuidas. Hoy quiero cuidarte yo a ti, aunque nos separen los kilómetros, empezando por pedirte perdón.</p>
+
+<div class="badge">
+<div class="hd">Hospital del Corazón</div>
+<div class="bd">
+<svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="#fff" stroke="#16807f" stroke-width="3"/><path d="M19 9h8v10h10v8H27v10h-8V27H9v-8h10z" fill="#d90429"/></svg>
+<b id="who">Mi futura enfermera</b>
+<small>Estudiante con vocación · Turno: 24/7 en mi corazón</small>
+<small>Especialidad: cuidar con el corazón</small>
+</div></div>
+
+<div class="monitor"><div class="mv"><span>FC <b id="fc">120</b> lpm</span><span>SpO₂ <b>100%</b></span><span>Amor <b>∞</b></span></div><svg class="ecg" viewBox="0 0 600 70" aria-hidden="true"><path d="M0 38 H150 l10 -9 l10 9 H225 l10 0 l9 -32 l14 62 l10 -30 H360 l12 -11 l12 11 H600"/></svg></div>
+
+<div class="icons" aria-hidden="true"><span>🩺</span><span>💉</span><span>💊</span><span>🩹</span><span>🌡️</span><span>🪔</span></div>
+<div class="garden" id="garden" aria-label="Jardín de rosas"></div>
+<div class="note"><small>✚ Nota de enfermería · Evolución</small><span id="txt">Toca una rosa. Cada una guarda algo que quiero decirte.</span></div>
+
+<div class="btns">
+<button id="b1">✦ Sorpréndeme</button>
+<button id="b2">🩺 Signos vitales</button>
+<button id="b5">💊 Mi receta</button>
+<button id="b6">📋 Plan de cuidados</button>
+<button id="b7">🪔 Mi juramento</button>
+<button id="b3">💌 Mi carta</button>
+<button id="b4">🌹 Más rosas</button>
+</div>
+
+<div class="vitals" id="vit">
+<h3>✚ Signos vitales de mi corazón</h3>
+<div class="hc">Frecuencia cardíaca al pensar en ti: 120 lpm · Temperatura: fiebre de arrepentimiento</div>
+<div class="v">Arrepentimiento sincero<div class="bar"><i data-w="100"></i></div></div>
+<div class="v">Amor por ti<div class="bar"><i data-w="100"></i></div></div>
+<div class="v">Ganas de escucharte<div class="bar"><i data-w="100"></i></div></div>
+<div class="v">Disposición a mejorar<div class="bar"><i data-w="96"></i></div></div>
+<div class="v">Orgullo<div class="bar"><i data-w="3"></i></div></div>
+<p style="text-align:center;margin:12px 0 0;font-style:italic">Diagnóstico: un corazón enamorado que se equivocó y quiere sanar contigo.</p>
+</div>
+
+<footer>Hecho con humildad, paciencia y muchísimo amor · una rosa por cada cosa que quiero hacer mejor</footer>
+</main>
+
+<div class="ov" id="ov"><div class="paper"><button class="x" id="cl" aria-label="Cerrar">×</button><div id="pc"></div></div></div>
+
+<script>
+// Personaliza: escribe su nombre entre las comillas (ej. "Valentina")
+var NOMBRE = "";
+var frases = [
+"Estás aprendiendo a sanar a otros; déjame aprender a no lastimarte a ti. Perdóname.",
+"Tienes manos que van a curar y un corazón que ya cuida. El mío te pide perdón.",
+"Mi pulso se acelera al pensar que te hice daño. Quiero repararlo.",
+"Serás la enfermera que todos quieran cerca; yo ya te quiero cerca en cada día de mi vida.",
+"Prescripción: una rosa, un abrazo y mucha paciencia conmigo.",
+"Mi error duele, pero me duele más haberte entristecido.",
+"Eres mi guardia favorita: la que cuida mi corazón, aunque yo no supe cuidar el tuyo.",
+"La distancia no es excusa: es la razón para cuidarte mejor desde lejos.",
+"Aunque nos separen los kilómetros, mi corazón sigue de guardia por ti."
+];
+var pal = [["#6d0a14","#b3122a","#ec4a5e"],["#7a1f45","#c2386f","#f496b4"],["#7a1020","#d12a3f","#ff8592"]];
+var gs = "";
+pal.forEach(function(p, k){
+  [[1,2,2],[0,1,2],[0,1,1],[0,0,1],[0,0,1]].forEach(function(s, l){
+    gs += '<linearGradient id="g'+k+l+'" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="'+p[s[0]]+'"/><stop offset=".55" stop-color="'+p[s[1]]+'"/><stop offset="1" stop-color="'+p[s[2]]+'"/></linearGradient>';
+  });
+});
+document.getElementById("defs").innerHTML = gs + '<filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>';
+var P = "M50 52C20 50 8 26 24 12C34 4 44 10 50 8C56 10 66 4 76 12C92 26 80 50 50 52Z";
+function layer(n, sc, off, k, l, dark){
+  var o = "";
+  for (var i = 0; i < n; i++) {
+    var j = (Math.random()-.5)*14, t = 'rotate(' + (i*360/n + off + j) + ' 50 50) translate(50 50) scale(' + (sc*(.95+Math.random()*.1)) + ') translate(-50 -50)';
+    o += '<g transform="' + t + '"><path d="' + P + '" fill="url(#g' + k + l + ')" stroke="' + dark + '" stroke-opacity=".4" stroke-width=".8"/><path d="M24 14C34 6 44 12 50 10C56 12 66 6 76 14" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2.4" stroke-linecap="round"/><path d="M50 50V26" stroke="' + dark + '" stroke-opacity=".18" stroke-width="1"/></g>';
+  }
+  return o;
+}
+var garden = document.getElementById("garden"), txt = document.getElementById("txt"), idx = 0;
+function say(s){ txt.textContent = s; }
+function dew(){var o="";for(var i=0;i<3;i++){var a=Math.random()*6.28,r=14+Math.random()*22;o+='<ellipse cx="'+(50+Math.cos(a)*r)+'" cy="'+(50+Math.sin(a)*r)+'" rx="1.7" ry="2.3" fill="#fff" opacity=".6"/>';}return o;}
+function flower(grow){
+  var k = Math.floor(Math.random()*3), size = 86 + Math.random()*38, h = 50 + Math.random()*90, d0 = pal[k][0];
+  var svg = '<ellipse cx="50" cy="58" rx="44" ry="40" fill="#000" opacity=".3" filter="url(#bl)"/>' + layer(6, 1, Math.random()*30, k, 0, d0) + layer(6, .84, 30, k, 1, d0) + layer(5, .68, 12, k, 2, d0) + layer(5, .52, 40, k, 3, d0) + layer(4, .36, 20, k, 4, d0) +
+    '<path d="M50 50m-5 0a5 5 0 1 1 5 5a8 8 0 0 1 -8 -8a11 11 0 0 1 11 -11" fill="none" stroke="' + d0 + '" stroke-width="1.6" stroke-linecap="round"/>' + dew();
+  var d = document.createElement("div");
+  d.className = "fl" + (grow ? " grow" : "");
+  d.style.animationDelay = (Math.random()*-4) + "s";
+  d.innerHTML = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 100 100">' + svg + '</svg><div class="stem" style="height:' + h + 'px"></div>';
+  d.onclick = function(){ say(frases[idx++ % frases.length]); };
+  garden.appendChild(d);
+}
+for (var i = 0; i < 6; i++) flower(false);
+document.getElementById("who").textContent = NOMBRE || "Mi futura enfermera";
+document.getElementById("b1").onclick = function(){ say(frases[Math.floor(Math.random()*frases.length)]); if (garden.children.length < 16) flower(true); };
+document.getElementById("b4").onclick = function(){ if (garden.children.length < 16) flower(true); say("Una rosa más, por cada vez que quiero hacerlo mejor."); };
+document.getElementById("b2").onclick = function(){
+  var v = document.getElementById("vit"), bars = v.querySelectorAll("i");
+  v.classList.toggle("on");
+  bars.forEach(function(b){ b.style.width = "0"; });
+  if (v.classList.contains("on")) setTimeout(function(){ bars.forEach(function(b){ b.style.width = b.dataset.w + "%"; }); }, 80);
+};
+var ov = document.getElementById("ov"), pc = document.getElementById("pc");
+function open(h){ pc.innerHTML = h; ov.classList.add("on"); }
+var carta = '<div class="cr">✚</div><h2>Una carta para ti</h2>' +
+'<p>Mi vida' + (NOMBRE ? ', ' + NOMBRE : '') + ': hay palabras que cuestan, y esta es una de ellas, no por orgullo sino por lo que pesa haberte hecho sentir mal. Perdóname. Me equivoqué, y lo último que quiero es que mi error opaque todo lo bonito que eres para mí.</p>' +
+'<p>Me enamora cómo sueñas con ser enfermera: tu paciencia, tu ternura, esa manera tuya de preocuparte por todos sin que nadie te lo pida. Vas a ser de esas enfermeras que la gente recuerda toda la vida, porque curar no es solo saber, también es abrazar con la mirada.</p>' +
+'<p>Y aunque ahora nos separen los kilómetros, eso no me quita la responsabilidad de cuidarte. Quiero escucharte en cada llamada cuando llegues cansada, acompañarte desde lejos en cada examen, celebrar cada logro como si estuviera a tu lado y sostener tu mano a través de la pantalla en los días difíciles, como tú sostendrás la de tantos pacientes. Cada día quisiera poder abrazarte de verdad, y me duele que mi error haya hecho la distancia más larga.</p>' +
+'<p>Si me das otra oportunidad, te lo voy a demostrar con hechos, aunque sea desde lejos, hasta el día de abrazarte sin pantallas. Mi corazón te pertenece y quiere sanar lo que lastimé. Prometo escucharte mejor y quererte con más cuidado, porque tú mereces un amor tan delicado como las manos que vas a tener.</p>' +
+'<div class="oath">Mi juramento: cuidarte, respetarte, escucharte y no rendirme contigo.</div>' +
+'<p style="text-align:right;font-style:italic">Te elijo hoy y te elegiré cada día. Siempre tuyo ♡</p>';
+var receta = '<div class="cr">✚</div><h2>℞ Receta de reconciliación</h2><p style="text-align:center;margin:0;color:var(--muted)">Paciente: ' + (NOMBRE || "mi futura enfermera") + ' · Prescrito por: quien más te quiere</p>' +
+'<ol><li>Una rosa al día, por tiempo indefinido.</li><li>Un abrazo virtual cada 8 horas y uno de verdad en cuanto nos veamos.</li><li>Escucharte sin interrumpir, en dosis ilimitadas.</li><li>Paciencia conmigo, la que tu corazón quiera darme.</li><li>Perdón, en la dosis que tú decidas y cuando estés lista.</li></ol>' +
+'<div class="oath">Contraindicaciones: ninguna. Efectos secundarios: mariposas en el estómago.</div>';
+document.getElementById("b3").onclick = function(){ open(carta); };
+document.getElementById("b5").onclick = function(){ open(receta); };
+var plan = '<div class="cr">✚</div><h2>Plan de atención a distancia</h2><p style="text-align:center;margin:0;color:var(--muted)">Paciente: nuestra relación · Proceso de Atención de Enfermería</p><ol><li><b>Valoración:</b> nos separan los kilómetros, no el cariño, y yo te fallé.</li><li><b>Diagnóstico:</b> riesgo de que te sientas sola por la distancia, relacionado con mi error.</li><li><b>Planificación:</b> que sientas mi cariño cada día y recuperes tu confianza en mí.</li><li><b>Ejecución:</b> escucharte sin interrumpir, buenos días con una foto, cuidarte con hechos y un plan para vernos pronto.</li><li><b>Evaluación:</b> tu sonrisa en la pantalla y tu perdón cuando estés lista.</li></ol>';
+document.getElementById("b6").onclick = function(){ open(plan); };
+var jura = '<div class="cr">✚</div><h2>Mi juramento</h2><p style="text-align:center;margin:0;color:var(--muted)">Inspirado en la lámpara de las enfermeras</p><p>Ante ti, con la humildad de quien se equivocó, prometo:</p><ol><li>Cuidarte con ternura, en lo grande y en lo pequeño.</li><li>Respetarte siempre y escucharte sin juzgar.</li><li>Guardar con cuidado lo que me confíes.</li><li>Reconocer mis errores a tiempo y repararlos con hechos.</li><li>No abandonar lo nuestro, aunque haya kilómetros de por medio.</li></ol><div class="oath">Que mi amor sea tu refugio, y que mi lámpara siga encendida hasta el día de vernos.</div>';
+document.getElementById("b7").onclick = function(){ open(jura); };
+document.getElementById("cl").onclick = function(){ ov.classList.remove("on"); };
+ov.onclick = function(e){ if (e.target === ov) ov.classList.remove("on"); };
+setInterval(function(){ document.getElementById("fc").textContent = 116 + Math.floor(Math.random()*9); }, 1200);
+</script>
+</body>
+</html>
